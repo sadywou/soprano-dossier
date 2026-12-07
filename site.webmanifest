@@ -1,0 +1,15 @@
+{
+  "name": "Психиатрическая карта Тони Сопрано",
+  "short_name": "Досье Тони",
+  "description": "Досье внутреннего состояния Тони Сопрано — учебный одностраничный проект.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#202124",
+  "theme_color": "#6E2638",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
