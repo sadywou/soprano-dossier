@@ -1,0 +1,26 @@
+Источники изображений
+=====================
+
+Все фотографии взяты с Wikimedia Commons и используются в учебном
+некоммерческом проекте. Лицензии требуют указания автора и лицензии.
+
+Файл                  | Источник (Wikimedia Commons)                                   | Лицензия
+----------------------|----------------------------------------------------------------|------------------
+tony-hero.jpg         | Tony Soprano (The Sopranos Family Tree).jpg                    | CC BY 3.0
+tony-symptom.jpg      | James Gandolfini @ Toronto International Film Festival 2011.jpg| CC BY-SA 2.0 (gdcgraphics)
+tony-anger.jpg        | James Gandolfini in Kuwait City 2010.jpg                       | CC BY 2.0 (Chairman of the Joint Chiefs of Staff)
+tony-final.jpg        | James Gandolfini in Kuwait City 2010 (cropped).jpg             | CC BY 2.0 (Chairman of the Joint Chiefs of Staff)
+tony-01.jpg           | Janice Soprano (The Sopranos Family Tree).jpg                  | CC BY 3.0
+tony-02.jpg           | Janice and Bobby Baccalieri (Tony Soprano's Family Captains).jpg| CC BY 3.0
+tony-03.jpg           | Dominic Chianese, Lorraine Bracco and Tony Sirico, May 2000 (3).jpg | CC BY 2.0
+carmela.jpg           | Edie Falco Shankbone 2009 Vanity Fair (cropped).jpg            | CC BY 3.0 (David Shankbone)
+kids.jpg              | A.J. Soprano (The Sopranos Family Tree).jpg                    | CC BY 3.0
+mother.jpg            | Livia Soprano (The Sopranos Family Tree).jpg                   | CC BY 3.0
+junior.jpg            | Dominic Chianese (cropped2).jpg                                | CC BY 2.0
+crew.jpg              | Michael Imperioli 2007 (Chris Moltisanti from The Sopranos).jpg| CC BY 2.0
+family.jpg            | Meadow and Tony Soprano (The Sopranos Family Tree).jpg         | CC BY 3.0
+outsiders.jpg         | Rose McGowan James Gandolfini 100331-N-0696M-280.jpg           | Public domain
+
+Обработка: центральное кадрирование под пропорции 4:5, 16:9, 4:3, 1:1,
+ресайз и сжатие JPEG (качество 82). В интерфейсе применена лёгкая
+десатурация и бордовая тонировка.
