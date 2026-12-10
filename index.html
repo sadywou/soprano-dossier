@@ -251,6 +251,20 @@
   .site-footer a:hover{color:#fff;}
   .footer-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(242,238,229,.15);font-size:.73rem;color:rgba(232,225,213,.6);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
 
+  /* Обратная связь */
+  .feedback{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;box-shadow:0 6px 24px rgba(32,33,36,.06);}
+  .feedback-row{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .feedback-row label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gray);}
+  .feedback-row input,.feedback-row textarea{width:100%;font-family:var(--sans);font-size:.95rem;color:var(--coal);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 13px;transition:border-color .2s,box-shadow .2s;}
+  .feedback-row input:focus,.feedback-row textarea:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(110,38,56,.14);}
+  .feedback-row textarea{resize:vertical;min-height:112px;}
+  .feedback-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .feedback-status{font-size:.82rem;color:var(--gray);margin:0;}
+  .feedback-status.ok{color:#2f6b41;}
+  .feedback-status.err{color:#a32c2c;}
+  .feedback-hp{position:absolute;left:-9999px;}
+  @media (max-width:560px){.feedback{padding:20px 18px;}}
+
   /* === Анимации === */
   .reveal{opacity:0;transition:opacity .6s cubic-bezier(.2,.7,.3,1) var(--d,0ms),transform .6s cubic-bezier(.2,.7,.3,1) var(--d,0ms);}
   .reveal:not(.in){transform:translateY(20px);}
@@ -303,6 +317,7 @@
       <a href="#closeness">Близость</a>
       <a href="#roles">Роли</a>
       <a href="#meaning">Итог</a>
+      <a href="#contact">Связь</a>
     </nav>
 
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">≡</button>
@@ -314,6 +329,7 @@
     <a href="#closeness">Близость</a>
     <a href="#roles">Роли</a>
     <a href="#meaning">Итог</a>
+    <a href="#contact">Связь</a>
   </nav>
 </header>
 
@@ -791,6 +807,41 @@
     </div>
   </section>
 
+  <!-- ================= ОБРАТНАЯ СВЯЗЬ ================= -->
+  <section class="dossier" id="contact" aria-labelledby="contactTitle" style="border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="dossier-intro">
+        <p class="eyebrow">Обратная связь</p>
+        <h2 id="contactTitle">Написать автору</h2>
+        <p>Замечание, вопрос или предложение по досье — отправьте сообщение, оно придёт на почту.</p>
+      </div>
+
+      <form class="feedback" id="feedbackForm" novalidate>
+        <div class="feedback-row">
+          <label for="fbName">Имя</label>
+          <input id="fbName" name="name" type="text" autocomplete="name" maxlength="80" required />
+        </div>
+        <div class="feedback-row">
+          <label for="fbEmail">Email</label>
+          <input id="fbEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required />
+        </div>
+        <div class="feedback-row">
+          <label for="fbMessage">Сообщение</label>
+          <textarea id="fbMessage" name="message" rows="4" maxlength="1500" required></textarea>
+        </div>
+        <div class="feedback-hp" aria-hidden="true">
+          <label for="fbHoney">Не заполняйте это поле</label>
+          <input id="fbHoney" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="feedback-actions">
+          <button class="btn btn-primary" type="submit">Отправить</button>
+          <p class="feedback-status" id="fbStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer" id="sources">
@@ -968,7 +1019,7 @@
   updateScrollUI();
 
   /* Появление блоков при прокрутке */
-  var revealTargets = document.querySelectorAll(".dossier-intro,.folder,.chart-wrap,.quote,.split-col,.photo-grid figure,.trust-rings,.trust-controls,.trust-detail,.rel-card,.role-card,.footer-grid>div");
+  var revealTargets = document.querySelectorAll(".dossier-intro,.folder,.chart-wrap,.quote,.split-col,.photo-grid figure,.trust-rings,.trust-controls,.trust-detail,.rel-card,.role-card,.feedback,.footer-grid>div");
   if (!reduceMotion && "IntersectionObserver" in window && revealTargets.length) {
     var revealGroups = new Map();
     revealTargets.forEach(function (el) { el.classList.add("reveal"); });
@@ -1052,6 +1103,72 @@
         parallaxQueued = false;
       });
     }, { passive: true });
+  }
+
+  /* Форма обратной связи */
+  var FEEDBACK_ENDPOINT = "https://api.web3forms.com/submit";
+  var FEEDBACK_KEY = "fa16b7ea-c673-49e0-be4d-f82aac5b7ef5";
+  var feedbackForm = document.getElementById("feedbackForm");
+  if (feedbackForm) {
+    var fbStatus = document.getElementById("fbStatus");
+    var fbButton = feedbackForm.querySelector('button[type="submit"]');
+    var fields = feedbackForm.elements;
+
+    function setFbStatus(text, kind) {
+      fbStatus.textContent = text;
+      fbStatus.className = "feedback-status" + (kind ? " " + kind : "");
+    }
+
+    feedbackForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (fields._gotcha && fields._gotcha.value) return;
+
+      var name = fields.name.value.trim();
+      var email = fields.email.value.trim();
+      var message = fields.message.value.trim();
+
+      if (!name || !email || !message) {
+        setFbStatus("Заполните все поля.", "err");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFbStatus("Проверьте адрес электронной почты.", "err");
+        return;
+      }
+
+      fbButton.disabled = true;
+      fbButton.textContent = "Отправляем…";
+      setFbStatus("");
+
+      fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          access_key: FEEDBACK_KEY,
+          subject: "Досье Тони Сопрано — сообщение с сайта",
+          from_name: "Тони Сопрано — досье",
+          replyto: email
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function () {
+          feedbackForm.reset();
+          setFbStatus("Сообщение отправлено. Спасибо!", "ok");
+        })
+        .catch(function () {
+          setFbStatus("Не удалось отправить. Попробуйте ещё раз или напишите на почту напрямую.", "err");
+        })
+        .then(function () {
+          fbButton.disabled = false;
+          fbButton.textContent = "Отправить";
+        });
+    });
   }
 
   /* Форма поддержки осталась только в UI Kit; на сайте сценария нет. */
