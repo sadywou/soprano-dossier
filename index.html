@@ -1154,8 +1154,12 @@
         })
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
+          return res.json().then(function (data) {
+            if (!res.ok || !data || data.success !== true) {
+              throw new Error((data && data.message) || "HTTP " + res.status);
+            }
+            return data;
+          });
         })
         .then(function () {
           feedbackForm.reset();
